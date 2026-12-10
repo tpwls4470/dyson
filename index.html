@@ -463,11 +463,12 @@
     }
     .hero-bg-photo {
       position: absolute;
-      inset: 0;
-      width: 100%;
+      inset: 0 0 0 auto;
+      width: 68%;
       height: 100%;
-      object-fit: cover;
-      opacity: 0.62;
+      object-fit: contain;
+      object-position: right center;
+      opacity: 0.82;
       transition: opacity 0.5s ease, transform 0.8s var(--ease);
     }
     .hero-scrim {
@@ -608,6 +609,9 @@
       height: 52px;
       object-fit: cover;
     }
+    .pillar-thumb, .curtain-img-box img, .why-img-frame img {
+      object-view-box: var(--photo-crop, none);
+    }
     .pillar-sub {
       color: var(--ink-sub);
       margin-top: 2px;
@@ -632,14 +636,12 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       opacity: 0;
-      transform: scale(1.06);
-      transition: opacity 0.55s var(--ease), transform 0.75s var(--ease);
+      transition: opacity 0.55s var(--ease);
     }
     .curtain-img-box img.active {
       opacity: 1;
-      transform: scale(1);
     }
     .curtain-caption-bar {
       display: flex;
@@ -782,8 +784,7 @@
     .why-img-frame img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      will-change: transform;
+      object-fit: contain;
     }
 
     /* ================= SECTION 4: TOSS-STYLE INTERACTIVE EXPERIENCE LAB ================= */
@@ -1090,24 +1091,31 @@
       box-shadow: 0 24px 48px rgba(17, 18, 21, 0.08);
     }
     .product-photo {
-      position: relative;
-      overflow: hidden;
-      background: var(--dark);
-      aspect-ratio: 4 / 3;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 16px;
+      background: #FFFFFF;
     }
-    .product-photo img {
+    .catalog-photo {
+      display: block;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.65s var(--ease);
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: #FFFFFF;
     }
-    .product-card:hover .product-photo img {
-      transform: scale(1.04);
+    .finder-photo {
+      margin: 22px 0;
+    }
+    .modal-photo {
+      margin-bottom: 24px;
+    }
+    .cart-photo {
+      width: 78px;
+      height: 60px;
     }
     .product-tag {
-      position: absolute;
-      top: 16px;
-      left: 16px;
       padding: 6px 12px;
       background: rgba(10, 10, 12, 0.85);
       color: #FFFFFF;
@@ -1418,11 +1426,34 @@
       .product-grid, .hero-switcher, .odometer-grid, .benefit-row, .mode-row, .finder-opts {
         grid-template-columns: 1fr;
       }
+      .hero-bg-photo {
+        width: 100%;
+        object-position: center top;
+      }
+      .hero-scrim {
+        background: linear-gradient(180deg, transparent 0%, var(--dark) 68%);
+      }
       .hero-bottom-bar {
         display: none;
       }
-      .film-pin {
-        height: 190vh;
+      .film-pin, .film-sticky {
+        height: auto;
+      }
+      .film-sticky {
+        position: relative;
+        overflow: visible;
+      }
+      .hero-layer {
+        position: relative;
+        min-height: 100svh;
+      }
+      .curtain-layer {
+        position: relative;
+        padding: 48px 0;
+        transform: none;
+      }
+      .curtain-grid {
+        gap: 24px;
       }
       .clean-card {
         padding: 24px;
@@ -1549,7 +1580,7 @@
                     <span class="t-micro" style="opacity:0.7;">↗</span>
                   </button>
                   <button type="button" class="pillar-item" data-pillar="2">
-                    <img class="pillar-thumb" src="https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/products/beauty/hair-stylers/airwrap-co-anda2x/carousels/Web_590H_CeramicPink_Carousel_Tech_AirStraightener2x.jpg?wid=320" alt="Airwrap Co-anda2x airflow through the straightening attachment" />
+                    <img class="pillar-thumb" style="--photo-crop: inset(1% 6% 51% 58%)" src="https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/products/beauty/hair-stylers/airwrap-co-anda2x/carousels/Web_590H_CeramicPink_Carousel_Tech_AirStraightener2x.jpg?wid=320" alt="Airwrap Co-anda2x airflow through the straightening attachment" />
                     <div>
                       <div class="t-small" style="font-weight: 600;">03. 바람 — 150,000 RPM 코안다 2x</div>
                       <div class="t-micro pillar-sub">2배 강해진 바람으로 열 손상 없이 빠른 컬·스트레이트</div>
@@ -1563,7 +1594,7 @@
                 <div class="curtain-img-box" id="curtainVisualBox">
                   <img class="active" data-pimg="0" src="https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/images/gallery/home/floorcare/wet-dry/v16-piston-animal-submarine/Web_V16-PistonAnimalSubmarine_PDP_GalleryImage-02_vertical.jpg?wid=1150" alt="Dyson V16 Piston Animal Submarine in use" />
                   <img data-pimg="1" src="https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/products/hair-care/supersonic-nural/605GM-Overview-Sub-Cat-Banner-Fallback-Hero.jpg?wid=1100" alt="다이슨 슈퍼소닉 뉴럴 55도 보호" />
-                  <img data-pimg="2" src="https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/images/gallery/beauty/hair-stylers/airwrap-coanda-2x/jasper-plum/NFGU_Web_KR_JWY_PDP_Gallery_590H_Jasper_Plum_Card_4_vertical.jpg?wid=1050" alt="다이슨 에어랩 코안다2x" />
+                  <img data-pimg="2" style="--photo-crop: inset(0 0 50.3% 0)" src="https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/images/gallery/beauty/hair-stylers/airwrap-coanda-2x/jasper-plum/NFGU_Web_KR_JWY_PDP_Gallery_590H_Jasper_Plum_Card_4_vertical.jpg?wid=1050" alt="다이슨 에어랩 코안다2x" />
                 </div>
                 <div class="curtain-caption-bar">
                   <span class="t-small" id="pillarCaptionTitle">V16 피스톤 애니멀 서브마린 · 초록색 광학 LED</span>
@@ -1672,9 +1703,9 @@
 
             <div class="why-media-stack">
               <div class="why-img-frame" data-wi="0"><img src="https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/products/home/floorcare/cordless/v16-piston-animal/pws/Web_V16-PistonAnimal_PDP_AllFloorHead_Card02.jpg?wid=1200" alt="V16 cleaner head illuminates dust on a hard floor" /></div>
-              <div class="why-img-frame" data-wi="1" style="clip-path: inset(100% 0 0 0);"><img src="https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/products/hair-care/supersonic-nural/pdp/prussian-blue-rich-copper/straight-wavy/carousel/Web-605M-PDP-Carousel-Innovation_EAST_1.jpg?wid=1200" alt="Supersonic Nural distance sensor for scalp protection" /></div>
-              <div class="why-img-frame" data-wi="2" style="clip-path: inset(100% 0 0 0);"><img src="https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/products/beauty/hair-stylers/airwrap-co-anda2x/carousels/Web_590H_CeramicPink_Carousel_Tech_ConicalBarrel.jpg?wid=1200" alt="Airwrap Co-anda2x airflow around the conical curling barrel" /></div>
-              <div class="why-img-frame" data-wi="3" style="clip-path: inset(100% 0 0 0);"><img src="https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/direct-journey/products/air-treatment/bp03/BP03-PDP-PWC-1-2.jpg?wid=1200" alt="Dyson Big+Quiet purified air projection" /></div>
+              <div class="why-img-frame" data-wi="1" style="clip-path: inset(100% 0 0 0);"><img style="--photo-crop: inset(1% 21% 53.5% 20.2%)" src="https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/products/hair-care/supersonic-nural/pdp/prussian-blue-rich-copper/straight-wavy/carousel/Web-605M-PDP-Carousel-Innovation_EAST_1.jpg?wid=1200" alt="Supersonic Nural distance sensor for scalp protection" /></div>
+              <div class="why-img-frame" data-wi="2" style="clip-path: inset(100% 0 0 0);"><img style="--photo-crop: inset(1% 7% 51% 48%)" src="https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/products/beauty/hair-stylers/airwrap-co-anda2x/carousels/Web_590H_CeramicPink_Carousel_Tech_ConicalBarrel.jpg?wid=1200" alt="Airwrap Co-anda2x airflow around the conical curling barrel" /></div>
+              <div class="why-img-frame" data-wi="3" style="clip-path: inset(100% 0 0 0);"><img src="https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/direct-journey/products/air-treatment/bp03/BP03-PDP-PWC-1-2.jpg?wid=1200&amp;fit=constrain" alt="Dyson Big+Quiet purified air projection" /></div>
             </div>
           </div>
         </div>
@@ -2354,7 +2385,7 @@
         setTimeout(() => {
           photo.src = p.heroImage || defaultHeroImage;
           photo.alt = p.name;
-          photo.style.opacity = '0.62';
+          photo.style.opacity = '0.82';
         }, 160);
         document.querySelectorAll('.hero-sw-btn').forEach((b) => b.classList.toggle('active', b.dataset.heroId === id));
       }
@@ -2428,7 +2459,6 @@
       const stmtFill = document.getElementById('statementFill');
       const whyPin = document.getElementById('why-dyson');
       const whyFrames = Array.from(document.querySelectorAll('.why-img-frame'));
-      const whyImgs = whyFrames.map((f) => f.querySelector('img'));
       const whySlides = Array.from(document.querySelectorAll('.why-slide'));
       const whyBars = Array.from(document.querySelectorAll('.why-prog-bar'));
       const header = document.getElementById('siteHeader');
@@ -2450,8 +2480,9 @@
         // 1. Pinned Hero -> Curtain Wipe + Character Illumination
         const fp = progressOf(filmPin, y);
         const curtainP = easeOut(clamp((fp - 0.08) / 0.34));
-        curtainLayer.style.transform = `translateY(${(1 - curtainP) * 100}%)`;
-        heroLayer.style.transform = `translateY(${-curtainP * 24}%)`;
+        const pinHero = window.innerWidth > 768;
+        curtainLayer.style.transform = pinHero ? `translateY(${(1 - curtainP) * 100}%)` : '';
+        heroLayer.style.transform = pinHero ? `translateY(${-curtainP * 24}%)` : '';
 
         const charProgress = clamp((fp - 0.32) / 0.52);
         const litCount = Math.round(charProgress * kineticChars.length);
@@ -2478,7 +2509,6 @@
               const c = easeOut(clamp((wp - (idx - 0.55)) / 0.55));
               fr.style.clipPath = `inset(${(1 - c) * 100}% 0 0 0)`;
             }
-            whyImgs[idx].style.transform = `scale(${1.16 - 0.14 * clamp((wp - idx + 0.5) / 1.5)})`;
           });
           whySlides.forEach((s, i) => s.classList.toggle('on', i === activeIdx));
           whyBars.forEach((b, i) => b.classList.toggle('on', i <= activeIdx));
@@ -2678,8 +2708,8 @@
           return `
             <article class="product-card">
               <div class="product-photo">
-                <img src="${p.image}" alt="${p.name}" />
                 <span class="product-tag ${disc > 0 ? 'deal' : ''}">${disc > 0 ? '-' + won(disc) + ' 할인' : p.category}</span>
+                <img class="catalog-photo" src="${p.image}" alt="${p.name}" />
               </div>
               <div class="product-content">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -2792,7 +2822,7 @@
             <span class="t-micro" style="padding:4px 10px; border:1px solid rgba(255,255,255,0.28); color:#FFFFFF;">${tierLabel}</span>
           </div>
           <h3 class="t-h3" style="margin-top: 12px; color:#FFFFFF;">${p.name}</h3>
-          <img src="${p.image}" alt="${p.name}" style="width:100%; aspect-ratio:4/3; object-fit:cover; margin: 22px 0;" />
+          <img class="catalog-photo finder-photo" src="${p.image}" alt="${p.name}" />
           <p class="t-small" style="color: rgba(255,255,255,0.8);">${FINDER_REASONS[pid]}</p>
           <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14); display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;">
             <div>
@@ -2850,7 +2880,7 @@
         } else {
           body.innerHTML = state.cart.map((it) => `
             <div style="display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--line-light); align-items:center;">
-              <img src="${it.image}" alt="${it.name}" style="width:78px; height:60px; object-fit:cover;" />
+              <img class="catalog-photo cart-photo" src="${it.image}" alt="${it.name}" />
               <div style="flex:1;">
                 <div class="t-small" style="font-weight:600;">${it.name}</div>
                 <div class="t-micro" style="color: var(--ink-muted);">${it.variant}</div>
@@ -2926,7 +2956,7 @@
               <div><div class="t-micro" style="color:var(--ink-muted);">${p.category}</div><h3 class="t-h3" style="margin-top:4px;">${p.name}</h3></div>
               <button type="button" class="btn btn-sm" id="closeModalBtn">닫기</button>
             </div>
-            <img src="${p.image}" alt="${p.name}" style="width:100%; aspect-ratio:16/9; object-fit:cover; margin-bottom:24px;" />
+            <img class="catalog-photo modal-photo" src="${p.image}" alt="${p.name}" />
             <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:24px;">
               ${p.specs.map((s) => `<div style="padding:14px; background:var(--offwhite); border:1px solid var(--line-light);"><div class="t-micro" style="color:var(--ink-muted);">${s.k}</div><div class="t-small" style="font-weight:600; margin-top:4px;">${s.v}</div></div>`).join('')}
             </div>
